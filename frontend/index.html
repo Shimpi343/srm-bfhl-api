@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>SRM API Tester</h2>
+
+<input id="input" placeholder="Enter like A->B,A->C">
+<button onclick="send()">Submit</button>
+
+<div id="output" style="
+  background:#111;
+  color:#0f0;
+  padding:15px;
+  border-radius:10px;
+  margin-top:10px;
+"></div>
+
+<script>
+async function send() {
+    let input = document.getElementById("input").value;
+
+    let data = input.split(",");
+
+    let res = await fetch("http://localhost:3000/bfhl", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ data })
+    });
+
+    let result = await res.json();
+
+    document.getElementById("output").innerText =
+        JSON.stringify(result, null, 2);
+}
+</script>
+
+</body>
+</html>
